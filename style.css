@@ -1,0 +1,189 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffb6c1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CONTAINER CENTRAL */
+.container {
+    text-align: center;
+    background: #fff0f5;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+/* FOTO */
+.foto {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid pink;
+    object-fit: cover;
+    margin: 20px 0;
+}
+
+/* TEXTO */
+.mensagem {
+    font-size: 18px;
+    color: #d63384;
+}
+
+/* BOTÃO */
+button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff1493;
+}
+
+/* MENSAGEM ESCONDIDA */
+.hidden {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ff1493;
+    font-weight: bold;
+}
+
+/* CORAÇÕES */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: subir 3s linear infinite;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-300px);
+        opacity: 0;
+    }
+}
+
+/* CARTA */
+.carta {
+    margin-top: 30px;
+}
+
+.envelope {
+    width: 200px;
+    height: 120px;
+    background: #ffb6c1;
+    position: relative;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* ABA DO ENVELOPE */
+.aba {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff69b4;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transform-origin: top;
+    transition: transform 1s;
+}
+
+/* CONTEÚDO */
+.conteudo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(100%);
+    transition: transform 1s;
+    font-size: 20px;
+    color: #ff1493;
+    font-weight: bold;
+}
+
+/* ANIMAÇÃO ABRIR */
+.abrir .aba {
+    transform: rotateX(180deg);
+}
+
+.abrir .conteudo {
+    transform: translateY(0);
+}
+
+/* FOTOS FLUTUANTES */
+/* FOTOS FLUTUANTES */
+/* FOTOS FLUTUANTES */
+#floating-photos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* FOTO INDIVIDUAL */
+.floating-photo {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+
+    border-radius: 50%; /* arredondadinha */
+    border: 3px solid white; /* borda bonita */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    animation: flutuar linear infinite, aparecer 3s ease forwards;
+}
+
+/* FADE MAIS VISÍVEL */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.85; /* mais visível */
+    }
+}
+
+/* MOVIMENTO MAIS CONTROLADO (não foge da tela) */
+@keyframes flutuar {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(15px, -20px) rotate(4deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}
+
+.mensagem {
+  position: relative;
+  z-index: 2; /* 👈 ISSO GARANTE QUE FICA POR CIMA */
+  font-size: 20px;
+}
+
